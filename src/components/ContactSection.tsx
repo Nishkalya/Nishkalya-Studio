@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Check, CheckCircle2, Copy, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { SERVICES, STUDIO_CONTACT, type ServiceId } from '../data/studioData';
 import { validateContactForm, type ContactFormValues } from '../utils/studioLogic';
+import { sendInquiry } from '../utils/sendInquiry';
 import { Reveal } from './Reveal';
 
 interface ContactSectionProps {
@@ -42,6 +43,8 @@ export function ContactSection({
   const [errors, setErrors] = useState<Partial<Record<keyof ContactFormValues, string>>>({});
   const [submitted, setSubmitted] = useState<SubmittedRecord | null>(null);
   const [copiedField, setCopiedField] = useState<'phone' | 'email' | null>(null);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
 
   useEffect(() => {
     setValues((prev) => ({
@@ -74,8 +77,11 @@ export function ContactSection({
     }
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (sending) {
+      return;
+    }
     const validation = validateContactForm(values);
     if (!validation.valid) {
       setErrors(validation.errors);
@@ -83,10 +89,22 @@ export function ContactSection({
     }
 
     setErrors({});
+    setSendError(null);
+    setSending(true);
+
+    const serviceLabel = SERVICE_LABEL_MAP[values.service];
+    const result = await sendInquiry(values, serviceLabel);
+    setSending(false);
+
+    if (!result.ok) {
+      setSendError(result.error ?? 'Could not send your message. Please try again.');
+      return;
+    }
+
     setSubmitted({
       name: values.name.trim(),
       email: values.email.trim(),
-      serviceLabel: SERVICE_LABEL_MAP[values.service],
+      serviceLabel,
       submittedAt: new Intl.DateTimeFormat('en-IN', {
         hour: 'numeric',
         minute: '2-digit',
@@ -154,10 +172,10 @@ export function ContactSection({
                     Thank you, {submitted.name}.
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#f2f0ea]/78">
-                    Your inquiry regarding <span className="font-medium text-[#f0d283]">{submitted.serviceLabel}</span> has been recorded. Our studio team will reach out to <span className="text-[#f2f0ea]">{submitted.email}</span> shortly.
+                    Your inquiry regarding <span className="font-medium text-[#f0d283]">{submitted.serviceLabel}</span> has been received. Our studio team will reach out to <span className="text-[#f2f0ea]">{submitted.email}</span> shortly.
                   </p>
                   <p className="mt-4 text-xs text-[#f2f0ea]/55">
-                    Logged {submitted.submittedAt} · Need an immediate reply? Message us on WhatsApp directly.
+                    Sent {submitted.submittedAt} · Need an immediate reply? Message us on WhatsApp directly.
                   </p>
                   <div className="mt-7 flex flex-wrap gap-3">
                     <button
@@ -251,7 +269,7 @@ export function ContactSection({
                         autoComplete="tel"
                         value={values.phone}
                         onChange={(e) => handleFieldChange('phone', e.target.value)}
-                        placeholder="+91 98204 71240"
+                        placeholder="+91 98765 43210"
                         aria-invalid={Boolean(errors.phone)}
                         aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
                         className={`min-h-[48px] w-full rounded-xl border bg-[#07070b] px-4 py-3 text-sm text-[#f2f0ea] placeholder:text-[#f2f0ea]/35 transition-colors ${
@@ -317,12 +335,19 @@ export function ContactSection({
                     )}
                   </div>
 
+                  {sendError && (
+                    <p role="alert" className="rounded-xl border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm text-red-200">
+                      {sendError}
+                    </p>
+                  )}
+
                   <div className="pt-1">
                     <button
                       type="submit"
-                      className="btn-gold font-display inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold sm:w-auto"
+                      disabled={sending}
+                      className="btn-gold font-display inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
                     >
-                      <span>Send message</span>
+                      <span>{sending ? 'Sending...' : 'Send message'}</span>
                       <Send className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
