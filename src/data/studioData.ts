@@ -48,13 +48,13 @@ export interface ProcessStep {
 export const STUDIO_CONTACT = {
   brand: 'NISHKALYA',
   tagline: 'Pure creation, precise craftsmanship.',
-  phoneDisplay: '+91 98204 71240',
-  phoneHref: 'tel:+919820471240',
-  email: 'hello@nishkalya.in',
-  emailHref: 'mailto:hello@nishkalya.in',
-  whatsappNumber: '919820471240',
+  phoneDisplay: '+91 96083 39846',
+  phoneHref: 'tel:+919608339846',
+  email: 'nishkalya@gmail.com',
+  emailHref: 'mailto:nishkalya@gmail.com',
+  whatsappNumber: '919608339846',
   whatsappHref:
-    'https://wa.me/919820471240?text=Hello%20Nishkalya%20Studio%2C%20I%20would%20like%20to%20discuss%20a%20project.',
+    'https://wa.me/919608339846?text=Hello%20Nishkalya%20Studio%2C%20I%20would%20like%20to%20discuss%20a%20project.',
   locations: 'Bengaluru & Pune, India',
   hours: 'Mon – Sat · 9:30 AM – 7:00 PM IST',
 } as const;
