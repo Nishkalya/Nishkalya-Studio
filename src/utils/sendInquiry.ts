@@ -1,6 +1,9 @@
 import type { ContactFormValues } from './studioLogic';
 
 const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
+// Web3Forms access keys are public by design. They can only send mail to the
+// address they were created for (nishkalya@gmail.com), nothing else.
+const WEB3FORMS_ACCESS_KEY = '5d1a0397-9b06-461a-86d5-13b281e392eb';
 const SUPABASE_URL = 'https://hlkusmdchusobtgfcyly.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_v7hJfJuEjzh9uCn1tSSsXQ_vC6FYOAB';
 
@@ -32,29 +35,26 @@ async function saveToSupabase(values: ContactFormValues, serviceLabel: string): 
         message: values.message.trim(),
       }),
     });
+    if (!response.ok) {
+      console.error('Supabase save failed:', response.status, await response.text());
+    }
     return response.ok;
-  } catch {
+  } catch (error) {
+    console.error('Supabase save error:', error);
     return false;
   }
 }
 
 /**
  * Step 2: email the inquiry to the studio inbox through Web3Forms.
- * The access key lives in VITE_WEB3FORMS_KEY (see .env.example).
- * Returns null when no key is set, so the email step is simply skipped.
  */
-async function sendEmail(values: ContactFormValues, serviceLabel: string): Promise<boolean | null> {
-  const accessKey = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
-  if (!accessKey) {
-    return null;
-  }
-
+async function sendEmail(values: ContactFormValues, serviceLabel: string): Promise<boolean> {
   try {
     const response = await fetch(WEB3FORMS_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        access_key: accessKey,
+        access_key: WEB3FORMS_ACCESS_KEY,
         subject: `New inquiry from ${values.name.trim()} - ${serviceLabel}`,
         from_name: 'Nishkalya Website',
         name: values.name.trim(),
@@ -65,9 +65,13 @@ async function sendEmail(values: ContactFormValues, serviceLabel: string): Promi
         message: values.message.trim(),
       }),
     });
-    const data = (await response.json()) as { success?: boolean };
+    const data = (await response.json()) as { success?: boolean; message?: string };
+    if (!(response.ok && data.success)) {
+      console.error('Web3Forms email failed:', response.status, data.message);
+    }
     return response.ok && Boolean(data.success);
-  } catch {
+  } catch (error) {
+    console.error('Web3Forms email error:', error);
     return false;
   }
 }
@@ -85,7 +89,7 @@ export async function sendInquiry(
     sendEmail(values, serviceLabel),
   ]);
 
-  if (saved || emailed === true) {
+  if (saved || emailed) {
     return { ok: true };
   }
 
