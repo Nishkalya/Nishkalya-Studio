@@ -1,0 +1,6 @@
+{
+  "name": "Nishkalya",
+  "description": "Nishkalya Studio — ERP software, websites, UI design, Google marketing, hosting and maintenance built with precision.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

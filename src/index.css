@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #07070b;
+  --color-obsidian-surface: #0e0e15;
+  --color-obsidian-elevated: #14141f;
+  --color-gold: #d8b45c;
+  --color-gold-light: #f0d283;
+  --color-gold-deep: #c79a3b;
+  --color-ivory: #f2f0ea;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #07070b;
+    color: #f2f0ea;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #07070b;
+    color: #f2f0ea;
+    letter-spacing: 0.01em;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #d8b45c;
+    outline-offset: 2px;
+  }
+}
+
+.reveal-block {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #f0d283 0%, #d8b45c 52%, #c79a3b 100%);
+  color: #0b0b10;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(216, 180, 92, 0.32);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+.btn-outline-gold {
+  border: 1px solid rgba(216, 180, 92, 0.55);
+  color: #f0d283;
+  background: rgba(14, 14, 21, 0.72);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.btn-outline-gold:hover {
+  transform: translateY(-2px);
+  border-color: #d8b45c;
+  background: rgba(216, 180, 92, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn-gold:hover,
+  .btn-outline-gold:hover {
+    transform: none;
+  }
+}
