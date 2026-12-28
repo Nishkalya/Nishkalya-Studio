@@ -36,7 +36,7 @@ function AnimatedCounter({ stat, active }: { stat: StudioStat; active: boolean }
     stat.decimals && stat.decimals > 0 ? value.toFixed(stat.decimals) : String(Math.round(value));
 
   return (
-    <span className="font-display block text-4xl font-bold tracking-tight tabular-nums text-[#d8b45c] sm:text-5xl">
+    <span className="font-display block text-4xl font-bold tracking-tight tabular-nums text-[#E6CC8A] sm:text-5xl">
       {formatted}
       {stat.suffix}
     </span>
@@ -74,19 +74,19 @@ export function AboutSection() {
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
           <Reveal className="lg:col-span-6">
-            <p className="mb-3 text-sm font-medium tracking-wide text-[#f3da8e]">
+            <p className="mb-3 text-sm font-medium tracking-wide text-[#F4E2B0]">
               About Nishkalya Studio · India
             </p>
             <h2
               id="about-heading"
-              className="font-display text-3xl font-bold tracking-tight text-[#edf2fb] [text-wrap:balance] sm:text-4xl lg:text-5xl"
+              className="font-display text-3xl font-bold tracking-tight text-[#F4E2B0] [text-wrap:balance] sm:text-4xl lg:text-5xl"
             >
-              Pure creation. <span className="text-[#f3da8e]">Precise craft.</span>
+              Pure creation. <span className="text-[#F4E2B0]">Precise craft.</span>
             </h2>
-            <p className="mt-6 text-base leading-relaxed text-[#edf2fb]/78 sm:text-lg">
+            <p className="mt-6 text-base leading-relaxed text-[#F4E2B0]/78 sm:text-lg">
               Nishkalya is a one-stop digital studio in India built for growing shops, mid-sized companies, and institutions. Instead of coordinating separate software developers, web designers, ad agencies, and server technicians, you work with one accountable studio from first blueprint to ongoing growth.
             </p>
-            <p className="mt-4 text-base leading-relaxed text-[#edf2fb]/68">
+            <p className="mt-4 text-base leading-relaxed text-[#F4E2B0]/68">
               Every system we ship—whether a custom GST-ready ERP, a flagship brand website, or a local Google Search funnel—is documented, hosted securely, and backed by engineers who answer when you call.
             </p>
           </Reveal>
@@ -101,13 +101,13 @@ export function AboutSection() {
               {STUDIO_STATS.map((stat) => (
                 <div
                   key={stat.id}
-                  className="rounded-2xl border border-[#2a4a82]/50 bg-[#0c1a36]/92 p-6"
+                  className="rounded-2xl border border-[#2EC4B6]/50 bg-[#111F38]/92 p-6"
                 >
                   <AnimatedCounter stat={stat} active={countersActive} />
-                  <p className="font-display mt-2 text-sm font-semibold text-[#edf2fb]">
+                  <p className="font-display mt-2 text-sm font-semibold text-[#F4E2B0]">
                     {stat.label}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#edf2fb]/62">
+                  <p className="mt-1 text-xs leading-relaxed text-[#F4E2B0]/62">
                     {stat.detail}
                   </p>
                 </div>
@@ -117,17 +117,17 @@ export function AboutSection() {
         </div>
 
         {/* Clean 4-stage studio workflow */}
-        <Reveal delayMs={140} className="mt-16 border-t border-[#2a4a82]/45 pt-12">
+        <Reveal delayMs={140} className="mt-16 border-t border-[#2EC4B6]/45 pt-12">
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS_STEPS.map((step) => (
               <div key={step.number}>
-                <p className="font-display text-xs font-semibold tabular-nums text-[#2de39a]">
+                <p className="font-display text-xs font-semibold tabular-nums text-[#2EC4B6]">
                   {step.number}.
                 </p>
-                <h3 className="font-display mt-2 text-lg font-semibold text-[#edf2fb]">
+                <h3 className="font-display mt-2 text-lg font-semibold text-[#F4E2B0]">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#edf2fb]/70">
+                <p className="mt-2 text-sm leading-relaxed text-[#F4E2B0]/70">
                   {step.description}
                 </p>
               </div>
