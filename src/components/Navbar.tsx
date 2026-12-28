@@ -35,15 +35,15 @@ export function Navbar({ onConsultationClick }: NavbarProps) {
     <header
       className={`fixed inset-x-0 top-0 z-30 border-b transition-colors duration-200 ${
         scrolled
-          ? 'border-[#2a4a82]/55 bg-[#060d1f]/95'
-          : 'border-[#2a4a82]/35 bg-[#060d1f]/86'
+          ? 'border-[#2EC4B6]/55 bg-[#0A1428]/95'
+          : 'border-[#2EC4B6]/35 bg-[#0A1428]/86'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-5 sm:px-8">
         {/* Zone 1: Single-line brand wordmark */}
         <a
           href="#hero"
-          className="font-display shrink-0 whitespace-nowrap text-lg font-bold tracking-[0.16em] text-[#f3da8e] transition-colors hover:text-[#d8b45c]"
+          className="font-display shrink-0 whitespace-nowrap text-lg font-bold tracking-[0.16em] text-[#F4E2B0] transition-colors hover:text-[#E6CC8A]"
         >
           {STUDIO_CONTACT.brand}
         </a>
@@ -54,7 +54,7 @@ export function Navbar({ onConsultationClick }: NavbarProps) {
             <a
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap shrink-0 text-sm font-medium text-[#edf2fb]/82 transition-colors hover:text-[#f3da8e]"
+              className="whitespace-nowrap shrink-0 text-sm font-medium text-[#F4E2B0]/82 transition-colors hover:text-[#F4E2B0]"
             >
               {link.label}
             </a>
@@ -76,7 +76,7 @@ export function Navbar({ onConsultationClick }: NavbarProps) {
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[#2a4a82]/60 bg-[#0c1a36] text-[#edf2fb] transition-colors hover:border-[#d8b45c] hover:text-[#f3da8e] md:hidden"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[#2EC4B6]/60 bg-[#111F38] text-[#F4E2B0] transition-colors hover:border-[#E6CC8A] hover:text-[#F4E2B0] md:hidden"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -87,7 +87,7 @@ export function Navbar({ onConsultationClick }: NavbarProps) {
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-[#2a4a82]/50 bg-[#060d1f]/98 px-5 py-5 md:hidden"
+          className="border-t border-[#2EC4B6]/50 bg-[#0A1428]/98 px-5 py-5 md:hidden"
         >
           <div className="flex flex-col gap-2">
             {NAV_LINKS.map((link) => (
@@ -95,7 +95,7 @@ export function Navbar({ onConsultationClick }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-[#edf2fb]/90 transition-colors hover:bg-[#13264c] hover:text-[#f3da8e]"
+                className="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-[#F4E2B0]/90 transition-colors hover:bg-[#1A2B45] hover:text-[#F4E2B0]"
               >
                 {link.label}
               </a>
