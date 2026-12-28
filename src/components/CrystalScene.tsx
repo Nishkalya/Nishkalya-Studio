@@ -102,7 +102,7 @@ export function CrystalScene() {
     container.setAttribute('data-webgl-status', 'ready');
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x060d1f, 0.032);
+    scene.fog = new THREE.FogExp2(0x0A1428, 0.032);
 
     const camera = new THREE.PerspectiveCamera(
       48,
@@ -128,11 +128,11 @@ export function CrystalScene() {
     keyDirLight.position.set(6, 7, 8);
     scene.add(keyDirLight);
 
-    const goldPointLight = new THREE.PointLight(0xe6c367, 62, 38, 1.7);
+    const goldPointLight = new THREE.PointLight(0xE6CC8A, 62, 38, 1.7);
     goldPointLight.position.set(5, 4.5, 6);
     scene.add(goldPointLight);
 
-    const cyberGreenRimLight = new THREE.PointLight(0x28e59b, 52, 38, 1.7);
+    const cyberGreenRimLight = new THREE.PointLight(0x2EC4B6, 52, 38, 1.7);
     cyberGreenRimLight.position.set(-6.5, -2.8, 5);
     scene.add(cyberGreenRimLight);
 
@@ -141,7 +141,7 @@ export function CrystalScene() {
 
     // Materials: golden, light golden, and light navy-green / hacking green accents
     const goldFacetMat = new THREE.MeshPhysicalMaterial({
-      color: 0xd8b45c,
+      color: 0xE6CC8A,
       metalness: 0.92,
       roughness: 0.18,
       flatShading: true,
@@ -154,7 +154,7 @@ export function CrystalScene() {
     });
 
     const lightGoldMat = new THREE.MeshPhysicalMaterial({
-      color: 0xf4dd96,
+      color: 0xF4E2B0,
       metalness: 0.88,
       roughness: 0.22,
       flatShading: true,
@@ -166,37 +166,37 @@ export function CrystalScene() {
     });
 
     const navyGreenCubeMat = new THREE.MeshStandardMaterial({
-      color: 0x1c6e58,
+      color: 0x2EC4B6,
       metalness: 0.78,
       roughness: 0.38,
       flatShading: true,
-      emissive: 0x158f63,
+      emissive: 0x1FB6C9,
       emissiveIntensity: 0.48,
       bumpMap,
       bumpScale: 0.018,
     });
 
     const innerRadiantMat = new THREE.MeshStandardMaterial({
-      color: 0xf9e8b2,
+      color: 0xF4E2B0,
       metalness: 0.4,
       roughness: 0.22,
-      emissive: 0xecd078,
+      emissive: 0xE6CC8A,
       emissiveIntensity: 0.85,
       flatShading: true,
     });
 
     const wireShellMat = new THREE.MeshBasicMaterial({
-      color: 0x39eda3,
+      color: 0x1FB6C9,
       wireframe: true,
       transparent: true,
       opacity: 0.34,
     });
 
     const ringCyberMat = new THREE.MeshStandardMaterial({
-      color: 0x33e89f,
+      color: 0x2EC4B6,
       metalness: 0.65,
       roughness: 0.28,
-      emissive: 0x16b877,
+      emissive: 0x1FB6C9,
       emissiveIntensity: 0.95,
       transparent: true,
       opacity: 0.88,
@@ -271,7 +271,7 @@ export function CrystalScene() {
     const dustGeo = new THREE.BufferGeometry();
     dustGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
     const dustMat = new THREE.PointsMaterial({
-      color: 0x7ef0c2,
+      color: 0x2EC4B6,
       size: 0.045,
       transparent: true,
       opacity: 0.38,

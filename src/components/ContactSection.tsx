@@ -140,16 +140,16 @@ export function ContactSection({
     <section id="contact" aria-labelledby="contact-heading" className="relative z-10 scroll-mt-20 px-5 py-24 sm:px-8 lg:py-32">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mb-12 max-w-2xl">
-          <p className="mb-3 text-sm font-medium tracking-wide text-[#f3da8e]">
+          <p className="mb-3 text-sm font-medium tracking-wide text-[#F4E2B0]">
             Free consultation
           </p>
           <h2
             id="contact-heading"
-            className="font-display text-3xl font-bold tracking-tight text-[#edf2fb] [text-wrap:balance] sm:text-4xl lg:text-5xl"
+            className="font-display text-3xl font-bold tracking-tight text-[#F4E2B0] [text-wrap:balance] sm:text-4xl lg:text-5xl"
           >
-            Let&apos;s <span className="text-[#f3da8e]">talk</span>
+            Let&apos;s <span className="text-[#F4E2B0]">talk</span>
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#edf2fb]/74">
+          <p className="mt-4 text-base leading-relaxed text-[#F4E2B0]/74">
             Share what you are planning—an ERP rollout, a new website, Google Search growth, or dependable hosting. We respond within one business day.
           </p>
         </Reveal>
@@ -157,7 +157,7 @@ export function ContactSection({
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Contact form */}
           <Reveal className="lg:col-span-7">
-            <div className="rounded-2xl border border-[#2a4a82]/55 bg-[#0c1a36]/95 p-6 sm:p-8">
+            <div className="rounded-2xl border border-[#2EC4B6]/55 bg-[#111F38]/95 p-6 sm:p-8">
               {submitted ? (
                 <div
                   data-testid="contact-confirmation"
@@ -165,16 +165,16 @@ export function ContactSection({
                   aria-live="polite"
                   className="py-6"
                 >
-                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#2de39a]/40 bg-[#13264c] text-[#2de39a]">
+                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#2EC4B6]/40 bg-[#1A2B45] text-[#2EC4B6]">
                     <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                   </div>
-                  <h3 className="font-display text-2xl font-bold text-[#edf2fb]">
+                  <h3 className="font-display text-2xl font-bold text-[#F4E2B0]">
                     Thank you, {submitted.name}.
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#edf2fb]/78">
-                    Your inquiry regarding <span className="font-medium text-[#f3da8e]">{submitted.serviceLabel}</span> has been received. Our studio team will reach out to <span className="text-[#edf2fb]">{submitted.email}</span> shortly.
+                  <p className="mt-2 text-sm leading-relaxed text-[#F4E2B0]/78">
+                    Your inquiry regarding <span className="font-medium text-[#F4E2B0]">{submitted.serviceLabel}</span> has been received. Our studio team will reach out to <span className="text-[#F4E2B0]">{submitted.email}</span> shortly.
                   </p>
-                  <p className="mt-4 text-xs text-[#edf2fb]/58">
+                  <p className="mt-4 text-xs text-[#F4E2B0]/58">
                     Sent {submitted.submittedAt} · Need an immediate reply? Message us on WhatsApp directly.
                   </p>
                   <div className="mt-7 flex flex-wrap gap-3">
@@ -200,7 +200,7 @@ export function ContactSection({
                 <form noValidate onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-[#edf2fb]/88">
+                      <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-[#F4E2B0]/88">
                         Your name
                       </label>
                       <input
@@ -215,10 +215,10 @@ export function ContactSection({
                         placeholder="e.g. Rohan Kulkarni"
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                        className={`min-h-[48px] w-full rounded-xl border bg-[#060d1f] px-4 py-3 text-sm text-[#edf2fb] placeholder:text-[#edf2fb]/38 transition-colors ${
+                        className={`min-h-[48px] w-full rounded-xl border bg-[#0A1428] px-4 py-3 text-sm text-[#F4E2B0] placeholder:text-[#F4E2B0]/38 transition-colors ${
                           errors.name
                             ? 'border-red-400/80'
-                            : 'border-[#2a4a82]/60 focus:border-[#d8b45c]'
+                            : 'border-[#2EC4B6]/60 focus:border-[#E6CC8A]'
                         }`}
                       />
                       {errors.name && (
@@ -229,7 +229,7 @@ export function ContactSection({
                     </div>
 
                     <div>
-                      <label htmlFor="contact-email" className="mb-2 block text-sm font-medium text-[#edf2fb]/88">
+                      <label htmlFor="contact-email" className="mb-2 block text-sm font-medium text-[#F4E2B0]/88">
                         Email address
                       </label>
                       <input
@@ -243,10 +243,10 @@ export function ContactSection({
                         placeholder="rohan@company.in"
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                        className={`min-h-[48px] w-full rounded-xl border bg-[#060d1f] px-4 py-3 text-sm text-[#edf2fb] placeholder:text-[#edf2fb]/38 transition-colors ${
+                        className={`min-h-[48px] w-full rounded-xl border bg-[#0A1428] px-4 py-3 text-sm text-[#F4E2B0] placeholder:text-[#F4E2B0]/38 transition-colors ${
                           errors.email
                             ? 'border-red-400/80'
-                            : 'border-[#2a4a82]/60 focus:border-[#d8b45c]'
+                            : 'border-[#2EC4B6]/60 focus:border-[#E6CC8A]'
                         }`}
                       />
                       {errors.email && (
@@ -259,8 +259,8 @@ export function ContactSection({
 
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="contact-phone" className="mb-2 block text-sm font-medium text-[#edf2fb]/88">
-                        Phone or WhatsApp <span className="text-[#edf2fb]/48">(optional)</span>
+                      <label htmlFor="contact-phone" className="mb-2 block text-sm font-medium text-[#F4E2B0]/88">
+                        Phone or WhatsApp <span className="text-[#F4E2B0]/48">(optional)</span>
                       </label>
                       <input
                         id="contact-phone"
@@ -272,10 +272,10 @@ export function ContactSection({
                         placeholder="+91 98765 43210"
                         aria-invalid={Boolean(errors.phone)}
                         aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
-                        className={`min-h-[48px] w-full rounded-xl border bg-[#060d1f] px-4 py-3 text-sm text-[#edf2fb] placeholder:text-[#edf2fb]/38 transition-colors ${
+                        className={`min-h-[48px] w-full rounded-xl border bg-[#0A1428] px-4 py-3 text-sm text-[#F4E2B0] placeholder:text-[#F4E2B0]/38 transition-colors ${
                           errors.phone
                             ? 'border-red-400/80'
-                            : 'border-[#2a4a82]/60 focus:border-[#d8b45c]'
+                            : 'border-[#2EC4B6]/60 focus:border-[#E6CC8A]'
                         }`}
                       />
                       {errors.phone && (
@@ -286,7 +286,7 @@ export function ContactSection({
                     </div>
 
                     <div>
-                      <label htmlFor="contact-service" className="mb-2 block text-sm font-medium text-[#edf2fb]/88">
+                      <label htmlFor="contact-service" className="mb-2 block text-sm font-medium text-[#F4E2B0]/88">
                         Service needed
                       </label>
                       <select
@@ -296,7 +296,7 @@ export function ContactSection({
                         onChange={(e) =>
                           handleFieldChange('service', e.target.value as ServiceId | 'general')
                         }
-                        className="min-h-[48px] w-full rounded-xl border border-[#2a4a82]/60 bg-[#060d1f] px-4 py-3 text-sm text-[#edf2fb] transition-colors focus:border-[#d8b45c]"
+                        className="min-h-[48px] w-full rounded-xl border border-[#2EC4B6]/60 bg-[#0A1428] px-4 py-3 text-sm text-[#F4E2B0] transition-colors focus:border-[#E6CC8A]"
                       >
                         <option value="general">General Consultation</option>
                         {SERVICES.map((item) => (
@@ -309,7 +309,7 @@ export function ContactSection({
                   </div>
 
                   <div>
-                    <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-[#edf2fb]/88">
+                    <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-[#F4E2B0]/88">
                       Tell us about your project
                     </label>
                     <textarea
@@ -322,10 +322,10 @@ export function ContactSection({
                       placeholder="Describe your business, goals, and timeline..."
                       aria-invalid={Boolean(errors.message)}
                       aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                      className={`w-full rounded-xl border bg-[#060d1f] px-4 py-3 text-sm text-[#edf2fb] placeholder:text-[#edf2fb]/38 transition-colors ${
+                      className={`w-full rounded-xl border bg-[#0A1428] px-4 py-3 text-sm text-[#F4E2B0] placeholder:text-[#F4E2B0]/38 transition-colors ${
                         errors.message
                           ? 'border-red-400/80'
-                          : 'border-[#2a4a82]/60 focus:border-[#d8b45c]'
+                          : 'border-[#2EC4B6]/60 focus:border-[#E6CC8A]'
                       }`}
                     />
                     {errors.message && (
@@ -358,58 +358,58 @@ export function ContactSection({
 
           {/* Direct contact channels: Phone, Email, WhatsApp */}
           <Reveal delayMs={90} className="flex flex-col gap-4 lg:col-span-5">
-            <div className="rounded-2xl border border-[#2a4a82]/50 bg-[#0c1a36]/95 p-6">
+            <div className="rounded-2xl border border-[#2EC4B6]/50 bg-[#111F38]/95 p-6">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3.5">
-                  <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#2a4a82]/70 bg-[#13264c] text-[#f3da8e]">
+                  <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#2EC4B6]/70 bg-[#1A2B45] text-[#F4E2B0]">
                     <Phone className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-xs font-medium text-[#edf2fb]/58">Phone</p>
+                    <p className="text-xs font-medium text-[#F4E2B0]/58">Phone</p>
                     <a
                       href={STUDIO_CONTACT.phoneHref}
-                      className="font-display mt-0.5 block text-lg font-semibold tabular-nums text-[#edf2fb] transition-colors hover:text-[#f3da8e]"
+                      className="font-display mt-0.5 block text-lg font-semibold tabular-nums text-[#F4E2B0] transition-colors hover:text-[#F4E2B0]"
                     >
                       {STUDIO_CONTACT.phoneDisplay}
                     </a>
-                    <p className="mt-1 text-xs text-[#edf2fb]/58">{STUDIO_CONTACT.hours}</p>
+                    <p className="mt-1 text-xs text-[#F4E2B0]/58">{STUDIO_CONTACT.hours}</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   aria-label="Copy phone number"
                   onClick={() => handleCopy('phone', STUDIO_CONTACT.phoneDisplay)}
-                  className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#2a4a82]/55 text-[#edf2fb]/75 transition-colors hover:border-[#d8b45c]/70 hover:text-[#f3da8e]"
+                  className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#2EC4B6]/55 text-[#F4E2B0]/75 transition-colors hover:border-[#E6CC8A]/70 hover:text-[#F4E2B0]"
                 >
-                  {copiedField === 'phone' ? <Check className="h-4 w-4 text-[#2de39a]" /> : <Copy className="h-4 w-4" />}
+                  {copiedField === 'phone' ? <Check className="h-4 w-4 text-[#2EC4B6]" /> : <Copy className="h-4 w-4" />}
                 </button>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#2a4a82]/50 bg-[#0c1a36]/95 p-6">
+            <div className="rounded-2xl border border-[#2EC4B6]/50 bg-[#111F38]/95 p-6">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3.5">
-                  <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#2a4a82]/70 bg-[#13264c] text-[#f3da8e]">
+                  <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#2EC4B6]/70 bg-[#1A2B45] text-[#F4E2B0]">
                     <Mail className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-xs font-medium text-[#edf2fb]/58">Email</p>
+                    <p className="text-xs font-medium text-[#F4E2B0]/58">Email</p>
                     <a
                       href={STUDIO_CONTACT.emailHref}
-                      className="font-display mt-0.5 block text-lg font-semibold text-[#edf2fb] transition-colors hover:text-[#f3da8e]"
+                      className="font-display mt-0.5 block text-lg font-semibold text-[#F4E2B0] transition-colors hover:text-[#F4E2B0]"
                     >
                       {STUDIO_CONTACT.email}
                     </a>
-                    <p className="mt-1 text-xs text-[#edf2fb]/58">Proposals, RFPs, and technical briefs</p>
+                    <p className="mt-1 text-xs text-[#F4E2B0]/58">Proposals, RFPs, and technical briefs</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   aria-label="Copy email address"
                   onClick={() => handleCopy('email', STUDIO_CONTACT.email)}
-                  className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#2a4a82]/55 text-[#edf2fb]/75 transition-colors hover:border-[#d8b45c]/70 hover:text-[#f3da8e]"
+                  className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#2EC4B6]/55 text-[#F4E2B0]/75 transition-colors hover:border-[#E6CC8A]/70 hover:text-[#F4E2B0]"
                 >
-                  {copiedField === 'email' ? <Check className="h-4 w-4 text-[#2de39a]" /> : <Copy className="h-4 w-4" />}
+                  {copiedField === 'email' ? <Check className="h-4 w-4 text-[#2EC4B6]" /> : <Copy className="h-4 w-4" />}
                 </button>
               </div>
             </div>
@@ -418,35 +418,35 @@ export function ContactSection({
               href={STUDIO_CONTACT.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-2xl border border-[#2de39a]/35 bg-[#0f2242]/95 p-6 transition-colors hover:border-[#2de39a]/80"
+              className="group rounded-2xl border border-[#2EC4B6]/35 bg-[#0f2242]/95 p-6 transition-colors hover:border-[#2EC4B6]/80"
             >
               <div className="flex items-start gap-3.5">
-                <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#2de39a]/40 bg-[#2de39a]/12 text-[#2de39a]">
+                <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#2EC4B6]/40 bg-[#2EC4B6]/12 text-[#2EC4B6]">
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-[#2de39a]">WhatsApp Direct</p>
-                  <p className="font-display mt-0.5 text-lg font-semibold text-[#edf2fb] transition-colors group-hover:text-[#f3da8e]">
+                  <p className="text-xs font-medium text-[#2EC4B6]">WhatsApp Direct</p>
+                  <p className="font-display mt-0.5 text-lg font-semibold text-[#F4E2B0] transition-colors group-hover:text-[#F4E2B0]">
                     Start a WhatsApp chat
                   </p>
-                  <p className="mt-1 text-xs text-[#edf2fb]/68">
+                  <p className="mt-1 text-xs text-[#F4E2B0]/68">
                     Quick project estimates and live consultation scheduling on {STUDIO_CONTACT.phoneDisplay}.
                   </p>
                 </div>
               </div>
             </a>
 
-            <div className="rounded-2xl border border-[#2a4a82]/40 bg-[#0c1a36]/88 p-6">
+            <div className="rounded-2xl border border-[#2EC4B6]/40 bg-[#111F38]/88 p-6">
               <div className="flex items-start gap-3.5">
-                <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#2a4a82]/60 bg-[#13264c] text-[#f3da8e]">
+                <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#2EC4B6]/60 bg-[#1A2B45] text-[#F4E2B0]">
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-[#edf2fb]/58">Studio Presence</p>
-                  <p className="font-display mt-0.5 text-base font-semibold text-[#edf2fb]">
+                  <p className="text-xs font-medium text-[#F4E2B0]/58">Studio Presence</p>
+                  <p className="font-display mt-0.5 text-base font-semibold text-[#F4E2B0]">
                     {STUDIO_CONTACT.locations}
                   </p>
-                  <p className="mt-1 text-xs text-[#edf2fb]/60">
+                  <p className="mt-1 text-xs text-[#F4E2B0]/60">
                     Serving shops, enterprises, and institutions across India.
                   </p>
                 </div>
