@@ -38,7 +38,7 @@ export function TiltCard({ children, className = '', maxDeg = 9 }: TiltCardProps
             ? `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg) translateZ(8px)`
             : 'rotateX(0deg) rotateY(0deg) translateZ(0px)',
           backgroundImage: hovered
-            ? `radial-gradient(circle at ${tilt.glowX}% ${tilt.glowY}%, rgba(216, 180, 92, 0.12), transparent 58%)`
+            ? `radial-gradient(circle at ${tilt.glowX}% ${tilt.glowY}%, rgba(45, 227, 154, 0.09), rgba(216, 180, 92, 0.06) 35%, transparent 62%)`
             : undefined,
         }}
         className={`h-full transition-[transform,border-color,box-shadow] duration-200 ease-out will-change-transform ${className}`}

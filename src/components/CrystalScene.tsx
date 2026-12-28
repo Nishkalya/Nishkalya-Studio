@@ -102,7 +102,7 @@ export function CrystalScene() {
     container.setAttribute('data-webgl-status', 'ready');
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x07070b, 0.032);
+    scene.fog = new THREE.FogExp2(0x060d1f, 0.032);
 
     const camera = new THREE.PerspectiveCamera(
       48,
@@ -120,70 +120,86 @@ export function CrystalScene() {
     roomEnv.dispose();
     pmremGenerator.dispose();
 
-    // Warm/cool studio lighting rig
-    const hemiLight = new THREE.HemisphereLight(0xdce3ff, 0x261a08, 0.65);
+    // Warm golden key paired with cool navy fill and light navy-green hacking rim
+    const hemiLight = new THREE.HemisphereLight(0xa8cbff, 0x092429, 0.72);
     scene.add(hemiLight);
 
-    const keyDirLight = new THREE.DirectionalLight(0xffe9b0, 1.45);
+    const keyDirLight = new THREE.DirectionalLight(0xfff0c2, 1.55);
     keyDirLight.position.set(6, 7, 8);
     scene.add(keyDirLight);
 
-    const goldPointLight = new THREE.PointLight(0xd8b45c, 58, 38, 1.8);
+    const goldPointLight = new THREE.PointLight(0xe6c367, 62, 38, 1.7);
     goldPointLight.position.set(5, 4.5, 6);
     scene.add(goldPointLight);
 
-    const violetRimLight = new THREE.PointLight(0x6a5cff, 40, 38, 1.8);
-    violetRimLight.position.set(-6.5, -3, 4.5);
-    scene.add(violetRimLight);
+    const cyberGreenRimLight = new THREE.PointLight(0x28e59b, 52, 38, 1.7);
+    cyberGreenRimLight.position.set(-6.5, -2.8, 5);
+    scene.add(cyberGreenRimLight);
 
     // Procedural brushed metal bump texture
     const bumpMap = createBrushedMetalBumpTexture();
 
-    // Materials with deliberate roughness/metalness contrast
+    // Materials: golden, light golden, and light navy-green / hacking green accents
     const goldFacetMat = new THREE.MeshPhysicalMaterial({
       color: 0xd8b45c,
       metalness: 0.92,
       roughness: 0.18,
       flatShading: true,
-      emissive: 0x3b2806,
+      emissive: 0x3f2d08,
       emissiveIntensity: 0.45,
-      clearcoat: 0.3,
-      clearcoatRoughness: 0.25,
+      clearcoat: 0.35,
+      clearcoatRoughness: 0.22,
       bumpMap,
       bumpScale: 0.015,
     });
 
-    const darkObsidianGoldMat = new THREE.MeshStandardMaterial({
-      color: 0x3d3320,
-      metalness: 0.84,
-      roughness: 0.46,
+    const lightGoldMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf4dd96,
+      metalness: 0.88,
+      roughness: 0.22,
       flatShading: true,
+      emissive: 0x5c4412,
+      emissiveIntensity: 0.38,
+      clearcoat: 0.25,
       bumpMap,
-      bumpScale: 0.02,
+      bumpScale: 0.012,
+    });
+
+    const navyGreenCubeMat = new THREE.MeshStandardMaterial({
+      color: 0x1c6e58,
+      metalness: 0.78,
+      roughness: 0.38,
+      flatShading: true,
+      emissive: 0x158f63,
+      emissiveIntensity: 0.48,
+      bumpMap,
+      bumpScale: 0.018,
     });
 
     const innerRadiantMat = new THREE.MeshStandardMaterial({
-      color: 0xf4dc96,
+      color: 0xf9e8b2,
       metalness: 0.4,
-      roughness: 0.25,
-      emissive: 0xd8b45c,
-      emissiveIntensity: 0.8,
+      roughness: 0.22,
+      emissive: 0xecd078,
+      emissiveIntensity: 0.85,
       flatShading: true,
     });
 
     const wireShellMat = new THREE.MeshBasicMaterial({
-      color: 0xffe9a8,
+      color: 0x39eda3,
       wireframe: true,
       transparent: true,
-      opacity: 0.26,
+      opacity: 0.34,
     });
 
-    const ringSatinMat = new THREE.MeshStandardMaterial({
-      color: 0xe6c87a,
-      metalness: 0.85,
-      roughness: 0.48,
+    const ringCyberMat = new THREE.MeshStandardMaterial({
+      color: 0x33e89f,
+      metalness: 0.65,
+      roughness: 0.28,
+      emissive: 0x16b877,
+      emissiveIntensity: 0.95,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.88,
     });
 
     // Composite crystal cluster group
@@ -202,24 +218,25 @@ export function CrystalScene() {
     const wireMesh = new THREE.Mesh(wireGeo, wireShellMat);
     clusterGroup.add(wireMesh);
 
-    const outerRingGeo = new THREE.TorusGeometry(2.78, 0.018, 8, 72);
-    const outerRingMesh = new THREE.Mesh(outerRingGeo, ringSatinMat);
+    const outerRingGeo = new THREE.TorusGeometry(2.78, 0.022, 10, 76);
+    const outerRingMesh = new THREE.Mesh(outerRingGeo, ringCyberMat);
     outerRingMesh.rotation.set(Math.PI * 0.36, Math.PI * 0.14, 0);
     clusterGroup.add(outerRingMesh);
 
-    const innerRingGeo = new THREE.TorusGeometry(2.48, 0.012, 8, 64);
-    const innerRingMesh = new THREE.Mesh(innerRingGeo, ringSatinMat);
+    const innerRingGeo = new THREE.TorusGeometry(2.48, 0.016, 10, 68);
+    const innerRingMesh = new THREE.Mesh(innerRingGeo, ringCyberMat);
     innerRingMesh.rotation.set(-Math.PI * 0.28, Math.PI * 0.42, 0.3);
     clusterGroup.add(innerRingMesh);
 
-    // 14 deterministic orbiting metallic cubes
+    // 14 deterministic orbiting metallic cubes in gold, light gold, and navy-green
     const rand = createSeededRandom(202607);
     const unitBoxGeo = new THREE.BoxGeometry(1, 1, 1);
     const orbitCubes: OrbitCubeMeta[] = [];
 
     for (let i = 0; i < 14; i++) {
       const size = 0.2 + rand() * 0.38;
-      const mat = i % 3 === 0 ? darkObsidianGoldMat : goldFacetMat;
+      const mat =
+        i % 3 === 0 ? navyGreenCubeMat : i % 3 === 1 ? lightGoldMat : goldFacetMat;
       const cube = new THREE.Mesh(unitBoxGeo, mat);
       cube.scale.setScalar(size);
 
@@ -243,7 +260,7 @@ export function CrystalScene() {
       });
     }
 
-    // Subtle ambient gold dust field
+    // Subtle ambient cyber-emerald & gold dust field
     const particleCount = 84;
     const particlePositions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
@@ -254,10 +271,10 @@ export function CrystalScene() {
     const dustGeo = new THREE.BufferGeometry();
     dustGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
     const dustMat = new THREE.PointsMaterial({
-      color: 0xe6c87a,
+      color: 0x7ef0c2,
       size: 0.045,
       transparent: true,
-      opacity: 0.42,
+      opacity: 0.38,
       sizeAttenuation: true,
       depthWrite: false,
     });
@@ -439,10 +456,11 @@ export function CrystalScene() {
       dustGeo.dispose();
 
       goldFacetMat.dispose();
-      darkObsidianGoldMat.dispose();
+      lightGoldMat.dispose();
+      navyGreenCubeMat.dispose();
       innerRadiantMat.dispose();
       wireShellMat.dispose();
-      ringSatinMat.dispose();
+      ringCyberMat.dispose();
       dustMat.dispose();
       bumpMap.dispose();
       envRenderTarget.dispose();

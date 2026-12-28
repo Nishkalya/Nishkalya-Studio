@@ -47,14 +47,14 @@ export default function App() {
   );
 
   return (
-    <div className="relative min-h-screen bg-[#07070b] text-[#f2f0ea]">
-      {/* Full-screen Three.js glowing gold crystal cluster background */}
+    <div className="relative min-h-screen bg-[#060d1f] text-[#edf2fb]">
+      {/* Full-screen Three.js glowing gold & light navy-green crystal cluster background */}
       <CrystalScene />
 
-      {/* Subtle directional vignette behind hero copy for effortless contrast over the 3D canvas */}
+      {/* Subtle directional navy vignette behind hero copy for effortless contrast over the 3D canvas */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[1] bg-[radial-gradient(ellipse_at_24%_44%,rgba(7,7,11,0.72)_0%,rgba(7,7,11,0.22)_54%,rgba(7,7,11,0.48)_100%)]"
+        className="pointer-events-none fixed inset-0 z-[1] bg-[radial-gradient(ellipse_at_24%_44%,rgba(6,13,31,0.78)_0%,rgba(6,13,31,0.24)_54%,rgba(6,13,31,0.52)_100%)]"
       />
 
       <Navbar onConsultationClick={handleConsultationClick} />
@@ -69,7 +69,7 @@ export default function App() {
           <div className="mx-auto w-full max-w-6xl">
             <div className="max-w-2xl">
               <Reveal immediate>
-                <p className="mb-5 text-sm font-medium tracking-wide text-[#d8b45c]">
+                <p className="mb-5 text-sm font-medium tracking-wide text-[#f3da8e]">
                   Pure creation · Precise craftsmanship · Digital Studio, India
                 </p>
               </Reveal>
@@ -77,15 +77,15 @@ export default function App() {
               <Reveal immediate>
                 <h1
                   id="hero-heading"
-                  className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-[#f2f0ea] [text-wrap:balance] sm:text-5xl lg:text-[4.25rem]"
+                  className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-[#edf2fb] [text-wrap:balance] sm:text-5xl lg:text-[4.25rem]"
                 >
                   ERP, websites and growth,{' '}
-                  <span className="text-[#d8b45c]">built with precision.</span>
+                  <span className="text-[#f3da8e]">built with precision.</span>
                 </h1>
               </Reveal>
 
               <Reveal immediate>
-                <p className="mt-6 max-w-xl text-base leading-relaxed text-[#f2f0ea]/78 sm:text-lg">
+                <p className="mt-6 max-w-xl text-base leading-relaxed text-[#edf2fb]/78 sm:text-lg">
                   One studio for software, UI design, Google marketing, hosting and maintenance. For shops, companies and institutions.
                 </p>
               </Reveal>
@@ -112,13 +112,13 @@ export default function App() {
               </Reveal>
 
               <Reveal immediate>
-                <div className="mt-14 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#d8b45c]/18 pt-6 text-xs text-[#f2f0ea]/65 sm:text-sm">
+                <div className="mt-14 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#2a4a82]/55 pt-6 text-xs text-[#edf2fb]/70 sm:text-sm">
                   <span className="whitespace-nowrap">ERP &amp; Software</span>
-                  <span aria-hidden="true" className="text-[#d8b45c]/60">·</span>
+                  <span aria-hidden="true" className="text-[#2de39a]/75">·</span>
                   <span className="whitespace-nowrap">Websites &amp; UI</span>
-                  <span aria-hidden="true" className="text-[#d8b45c]/60">·</span>
+                  <span aria-hidden="true" className="text-[#2de39a]/75">·</span>
                   <span className="whitespace-nowrap">Google Marketing</span>
-                  <span aria-hidden="true" className="text-[#d8b45c]/60">·</span>
+                  <span aria-hidden="true" className="text-[#2de39a]/75">·</span>
                   <span className="whitespace-nowrap">Hosting &amp; Care</span>
                 </div>
               </Reveal>
