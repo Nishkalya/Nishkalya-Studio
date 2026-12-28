@@ -19,10 +19,10 @@ function ProjectImage({ project }: { project: ProjectItem }) {
 
   if (failed) {
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#13264c] via-[#0c1a36] to-[#08222a] p-6 text-center">
-        <Layers className="mb-3 h-8 w-8 text-[#f3da8e]/80" aria-hidden="true" />
-        <span className="font-display text-sm font-semibold text-[#edf2fb]">{project.client}</span>
-        <span className="mt-1 text-xs text-[#edf2fb]/65">{project.category}</span>
+      <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#1A2B45] via-[#111F38] to-[#08222a] p-6 text-center">
+        <Layers className="mb-3 h-8 w-8 text-[#F4E2B0]/80" aria-hidden="true" />
+        <span className="font-display text-sm font-semibold text-[#F4E2B0]">{project.client}</span>
+        <span className="mt-1 text-xs text-[#F4E2B0]/65">{project.category}</span>
       </div>
     );
   }
@@ -63,21 +63,21 @@ export function WorkSection({ onRequestSimilar }: WorkSectionProps) {
       <div className="mx-auto max-w-6xl">
         <Reveal className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-xl">
-            <p className="mb-3 text-sm font-medium tracking-wide text-[#f3da8e]">
+            <p className="mb-3 text-sm font-medium tracking-wide text-[#F4E2B0]">
               Client deployments
             </p>
             <h2
               id="work-heading"
-              className="font-display text-3xl font-bold tracking-tight text-[#edf2fb] [text-wrap:balance] sm:text-4xl lg:text-5xl"
+              className="font-display text-3xl font-bold tracking-tight text-[#F4E2B0] [text-wrap:balance] sm:text-4xl lg:text-5xl"
             >
-              Selected <span className="text-[#f3da8e]">work</span>
+              Selected <span className="text-[#F4E2B0]">work</span>
             </h2>
           </div>
 
           <div
             role="tablist"
             aria-label="Filter projects by discipline"
-            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#2a4a82]/50 bg-[#0c1a36]/95 p-1.5"
+            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#2EC4B6]/50 bg-[#111F38]/95 p-1.5"
           >
             {WORK_CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
@@ -90,8 +90,8 @@ export function WorkSection({ onRequestSimilar }: WorkSectionProps) {
                   onClick={() => setActiveCategory(category)}
                   className={`min-h-[40px] cursor-pointer whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm ${
                     isActive
-                      ? 'bg-[#d8b45c] font-semibold text-[#060d1f]'
-                      : 'text-[#edf2fb]/76 hover:bg-[#13264c] hover:text-[#edf2fb]'
+                      ? 'bg-[#E6CC8A] font-semibold text-[#0A1428]'
+                      : 'text-[#F4E2B0]/76 hover:bg-[#1A2B45] hover:text-[#F4E2B0]'
                   }`}
                 >
                   {category}
@@ -108,21 +108,21 @@ export function WorkSection({ onRequestSimilar }: WorkSectionProps) {
         >
           {visibleProjects.map((project, index) => (
             <Reveal key={project.id} delayMs={index * 70}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#2a4a82]/50 bg-[#0c1a36]/94 transition-colors duration-200 hover:border-[#d8b45c]/70">
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#060d1f]">
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#2EC4B6]/50 bg-[#111F38]/94 transition-colors duration-200 hover:border-[#E6CC8A]/70">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0A1428]">
                   <ProjectImage project={project} />
                   <div
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060d1f]/95 via-[#060d1f]/38 to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A1428]/95 via-[#0A1428]/38 to-transparent"
                     aria-hidden="true"
                   />
-                  <p className="absolute bottom-4 left-5 right-5 font-display text-sm font-semibold tabular-nums text-[#f3da8e]">
+                  <p className="absolute bottom-4 left-5 right-5 font-display text-sm font-semibold tabular-nums text-[#F4E2B0]">
                     {project.metric}
                   </p>
                 </div>
 
                 <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
                   <div>
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#edf2fb]/60">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#F4E2B0]/60">
                       <span>{project.client}</span>
                       <span aria-hidden="true">·</span>
                       <span>{project.location}</span>
@@ -130,21 +130,21 @@ export function WorkSection({ onRequestSimilar }: WorkSectionProps) {
                       <span className="tabular-nums">{project.year}</span>
                     </div>
 
-                    <h3 className="font-display mt-2.5 text-xl font-semibold text-[#edf2fb] transition-colors group-hover:text-[#f3da8e] sm:text-2xl">
+                    <h3 className="font-display mt-2.5 text-xl font-semibold text-[#F4E2B0] transition-colors group-hover:text-[#F4E2B0] sm:text-2xl">
                       {project.title}
                     </h3>
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#edf2fb]/74">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#F4E2B0]/74">
                       {project.summary}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-[#2a4a82]/45 pt-5">
-                    <span className="text-xs font-medium text-[#f3da8e]/90">{project.category}</span>
+                  <div className="mt-6 flex items-center justify-between border-t border-[#2EC4B6]/45 pt-5">
+                    <span className="text-xs font-medium text-[#F4E2B0]/90">{project.category}</span>
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 text-sm font-medium text-[#edf2fb] transition-colors hover:text-[#f3da8e]"
+                      className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 text-sm font-medium text-[#F4E2B0] transition-colors hover:text-[#F4E2B0]"
                     >
                       <span>View case study</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -170,15 +170,15 @@ export function WorkSection({ onRequestSimilar }: WorkSectionProps) {
             }
           }}
         >
-          <div className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#2a4a82]/70 bg-[#0c1a36] p-6 sm:p-8">
+          <div className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#2EC4B6]/70 bg-[#111F38] p-6 sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs text-[#edf2fb]/62">
+                <p className="text-xs text-[#F4E2B0]/62">
                   {selectedProject.client} · {selectedProject.location} · {selectedProject.year}
                 </p>
                 <h3
                   id="case-study-modal-title"
-                  className="font-display mt-1.5 text-2xl font-bold text-[#edf2fb] sm:text-3xl"
+                  className="font-display mt-1.5 text-2xl font-bold text-[#F4E2B0] sm:text-3xl"
                 >
                   {selectedProject.title}
                 </h3>
@@ -188,13 +188,13 @@ export function WorkSection({ onRequestSimilar }: WorkSectionProps) {
                 type="button"
                 aria-label="Close case study details"
                 onClick={() => setSelectedProject(null)}
-                className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#2a4a82]/60 bg-[#13264c] text-[#edf2fb] transition-colors hover:border-[#d8b45c] hover:text-[#f3da8e]"
+                className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#2EC4B6]/60 bg-[#1A2B45] text-[#F4E2B0] transition-colors hover:border-[#E6CC8A] hover:text-[#F4E2B0]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="mt-5 overflow-hidden rounded-xl border border-[#2a4a82]/45 bg-[#060d1f]">
+            <div className="mt-5 overflow-hidden rounded-xl border border-[#2EC4B6]/45 bg-[#0A1428]">
               <img
                 src={selectedProject.imageUrl}
                 alt={selectedProject.imageAlt}
@@ -203,30 +203,30 @@ export function WorkSection({ onRequestSimilar }: WorkSectionProps) {
               />
             </div>
 
-            <div className="mt-5 border-b border-[#2a4a82]/45 pb-5">
-              <p className="font-display text-base font-semibold tabular-nums text-[#f3da8e]">
+            <div className="mt-5 border-b border-[#2EC4B6]/45 pb-5">
+              <p className="font-display text-base font-semibold tabular-nums text-[#F4E2B0]">
                 Outcome: {selectedProject.metric}
               </p>
             </div>
 
             <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
-                <h4 className="font-display text-sm font-semibold text-[#f3da8e]">The challenge</h4>
-                <p className="mt-2 text-sm leading-relaxed text-[#edf2fb]/78">
+                <h4 className="font-display text-sm font-semibold text-[#F4E2B0]">The challenge</h4>
+                <p className="mt-2 text-sm leading-relaxed text-[#F4E2B0]/78">
                   {selectedProject.challenge}
                 </p>
               </div>
               <div>
-                <h4 className="font-display text-sm font-semibold text-[#f3da8e]">What Nishkalya built</h4>
-                <p className="mt-2 text-sm leading-relaxed text-[#edf2fb]/78">
+                <h4 className="font-display text-sm font-semibold text-[#F4E2B0]">What Nishkalya built</h4>
+                <p className="mt-2 text-sm leading-relaxed text-[#F4E2B0]/78">
                   {selectedProject.solution}
                 </p>
               </div>
             </div>
 
-            <div className="mt-6 border-t border-[#2a4a82]/45 pt-5">
-              <h4 className="font-display text-sm font-semibold text-[#edf2fb]/82">Key deliverables</h4>
-              <p className="mt-2 text-sm text-[#edf2fb]/72">
+            <div className="mt-6 border-t border-[#2EC4B6]/45 pt-5">
+              <h4 className="font-display text-sm font-semibold text-[#F4E2B0]/82">Key deliverables</h4>
+              <p className="mt-2 text-sm text-[#F4E2B0]/72">
                 {selectedProject.deliverables.join(' · ')}
               </p>
             </div>
@@ -235,7 +235,7 @@ export function WorkSection({ onRequestSimilar }: WorkSectionProps) {
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
-                className="min-h-[44px] cursor-pointer rounded-full border border-[#2a4a82]/60 px-5 py-2.5 text-sm font-medium text-[#edf2fb]/82 transition-colors hover:border-[#d8b45c]/70 hover:text-[#edf2fb]"
+                className="min-h-[44px] cursor-pointer rounded-full border border-[#2EC4B6]/60 px-5 py-2.5 text-sm font-medium text-[#F4E2B0]/82 transition-colors hover:border-[#E6CC8A]/70 hover:text-[#F4E2B0]"
               >
                 Close
               </button>
